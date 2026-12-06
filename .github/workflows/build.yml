@@ -20,6 +20,10 @@ jobs:
           unzip -q arz_saat.zip -d _src
           cp -r _src/arz_saat/. .
           rm -rf _src
+      - name: Fix workmanager version
+        run: |
+          sed -i 's/workmanager: .*/workmanager: ^0.9.0/' pubspec.yaml
+          sed -i '/existingWorkPolicy/d; s/, isInDebugMode: false//' lib/main.dart
       - name: Create android scaffold
         run: |
           flutter create --org com.arsam --project-name arz_saat --platforms=android _scaffold
