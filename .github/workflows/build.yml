@@ -23,7 +23,7 @@ jobs:
       - name: Create android scaffold
         run: |
           flutter create --org com.arsam --project-name arz_saat --platforms=android _scaffold
-          cp -rn _scaffold/android .
+          cp -rn _scaffold/android . || true
           rm -rf _scaffold
       - run: flutter pub get
       - run: flutter build apk --release
