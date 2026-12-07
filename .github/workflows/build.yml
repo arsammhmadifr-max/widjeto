@@ -1,4 +1,5 @@
 name: Build APK
+
 on:
   push:
     branches: [ "main" ]
@@ -13,29 +14,20 @@ jobs:
       - name: Unzip project
         run: unzip -o arz_saat.zip -d ./my_project
         
-      - name: Find Flutter Project Root
-        id: find_root
+      - name: Find project root
         run: |
-          # پیدا کردن مسیری که فایل pubspec.yaml در آن قرار دارد
           PUBSPEC_PATH=$(find ./my_project -name "pubspec.yaml" | head -n 1)
-          if [ -z "$PUBSPEC_PATH" ]; then
-            echo "Error: pubspec.yaml not found!"
-            exit 1
-          fi
           PROJECT_DIR=$(dirname "$PUBSPEC_PATH")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
-          echo "Project found in: $PROJECT_DIR"
 
       - uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
           
+      # اینجا دیگه نسخه و کانال رو تعیین نمی‌کنیم تا خود گیت‌هاب از نسخه پیش‌فرضش استفاده کنه
       - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 'stable'
-          channel: 'stable'
-          
+
       - name: Get dependencies
         run: |
           cd $PROJECT_DIR
