@@ -1,5 +1,4 @@
 name: Build APK
-
 on:
   push:
     branches: [ "main" ]
@@ -25,13 +24,18 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
           
-      # اینجا دیگه نسخه و کانال رو تعیین نمی‌کنیم تا خود گیت‌هاب از نسخه پیش‌فرضش استفاده کنه
       - uses: subosito/flutter-action@v2
 
       - name: Get dependencies
         run: |
           cd $PROJECT_DIR
           flutter pub get
+
+      # این خط جادو میکنه و ساختار قدیمی اندروید رو به نسخه جدید ارتقا میده
+      - name: Upgrade old Android project
+        run: |
+          cd $PROJECT_DIR
+          flutter create .
           
       - name: Build APK
         run: |
